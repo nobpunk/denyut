@@ -55,7 +55,22 @@ test('badan pulau selalu tepat di belakang isinya, juga saat menutupi cover', as
 test('mouse yang hanya lewat tidak membuka pulau', async () => {
   const [x, y] = await tengah('.pulau'); await d.utama.mouse.move(x, y + 120); await d.utama.mouse.move(x, y); await d.utama.mouse.move(x, y + 160); await tidur(300); assert.notEqual(await bentuk(), 'penuh');
   // Menyeberang pelan selama sekitar seperempat detik, tanpa berhenti.
-  const b = await d.utama.locator('.pulau').boundingBox(); let terbuka = false; for (let i = 0; i <= 14; i++) { await d.utama.mouse.move(b.x + 6 + ((b.width - 12) * i) / 14, y); await tidur(12); terbuka ||= (await bentuk()) === 'penuh'; } await d.utama.mouse.move(b.x + b.width + 60, y + 40); await tidur(300); assert.equal(terbuka, false, 'menyeberang tidak membuka'); assert.notEqual(await bentuk(), 'penuh');
+  const b = await d.utama.locator('.pulau').boundingBox();
+  // Hitung posisi dari waktu berjalan agar latensi Playwright tidak ikut menambah durasi.
+  const awal = performance.now(), durasi = 250;
+  let langkah = 0;
+  for (;;) {
+    const bagian = Math.min(1, (performance.now() - awal) / durasi);
+    await d.utama.mouse.move(b.x + 6 + (b.width - 12) * bagian, y);
+    langkah++;
+    assert.notEqual(await bentuk(), 'penuh', 'menyeberang tidak membuka');
+    if (bagian === 1) break;
+    await tidur(8);
+  }
+  await d.utama.mouse.move(b.x + b.width + 60, y + 40);
+  assert.ok(langkah >= 5, 'cukup banyak titik untuk menguji gerakan');
+  await tidur(300);
+  assert.notEqual(await bentuk(), 'penuh');
 });
 
 test('gulir di pulau mengatur volume, dan tetesannya muncul lalu menyatu lagi', async () => {
