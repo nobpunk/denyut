@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Pengaturan Denyut</title>
+<link rel="stylesheet" href="huruf.css"><link rel="stylesheet" href="dasar.css"><link rel="stylesheet" href="pengaturan.css">
+<script type="module" src="pengaturan.js"></script></head>
+<body>
+<div class="judul-jendela">Pengaturan</div>
+<main>
+  <section aria-labelledby="j-warna">
+    <div class="judul-warna"><h2 id="j-warna">Warna</h2><button id="reset-warna" type="button">Pulihkan semua</button></div>
+    <div class="kartu-s">
+      <div id="palet"></div>
+      <p class="ket" id="petunjuk-warna" role="status"></p>
+    </div>
+    <template id="pilihan-warna">
+      <div class="pilih-warna">
+        <input type="color">
+        <div><label></label><input type="text" spellcheck="false" autocomplete="off" placeholder="#RRGGBB"></div>
+        <button type="button">Otomatis</button>
+      </div>
+    </template>
+  </section>
+  <section aria-labelledby="j-pulau"><h2 id="j-pulau">Pulau</h2><div class="kartu-s">
+    <button type="button" role="switch" class="baris saklar" id="pulau-desktop"><span class="teks">Pulau di atas jam<small>Tambahkan pemutar mini di desktop saat melihat sampul atau lirik</small></span><span aria-hidden="true"><i></i></span></button>
+    <button type="button" role="switch" class="baris saklar" id="bar-kecil"><span class="teks">Melayang di atas aplikasi lain<small>Muncul saat Denyut tertutup. Seret ke samping kalau menutupi sesuatu, gulir untuk mengatur volume</small></span><span aria-hidden="true"><i></i></span></button>
+    <button type="button" role="switch" class="baris saklar" id="lirik-pulau"><span class="teks">Lirik di pulau<small>Baris yang sedang dinyanyikan ikut melayang di atas aplikasi lain</small></span><span aria-hidden="true"><i></i></span></button>
+    <div class="baris"><span class="teks" id="l-letak">Letaknya</span><div class="pilih" role="group" aria-labelledby="l-letak" id="letak-pulau"><button type="button" data-letak="atas">Atas</button><button type="button" data-letak="bawah">Bawah</button></div></div>
+  </div></section>
+  <section aria-labelledby="j-gerak"><h2 id="j-gerak">Tampilan</h2><div class="kartu-s">
+    <button type="button" role="switch" class="baris saklar" id="menepi"><span class="teks">Sembunyikan kendali saat mouse diam<small>Pemutar dan panel menyingkir setelah 4 detik, lalu kembali begitu mouse bergerak</small></span><span aria-hidden="true"><i></i></span></button>
+    <label class="baris"><span class="teks">Kekuatan beat<small>Seberapa besar semuanya berdenyut mengikuti ketukan</small></span><input type="range" data-s="beat"><output></output></label>
+    <label class="baris"><span class="teks">Cahaya tepi<small>Terangnya cahaya di pinggir layar</small></span><input type="range" data-s="cahaya"><output></output></label>
+    <label class="baris"><span class="teks">Batas cahaya saat bekerja<small>Terang maksimum saat desktop tertutup atau mode Kerja aktif</small></span><input type="range" data-s="cahayaKerja"><output></output></label>
+    <label class="baris"><span class="teks">Tebal cahaya tepi</span><input type="range" data-s="tebal"><output></output></label>
+    <label class="baris"><span class="teks">Ukuran lirik</span><input type="range" data-s="lirik"><output></output></label>
+    <label class="baris"><span class="teks">Gelapnya latar<small>Cover yang terang tetap digelapkan otomatis supaya teks terbaca</small></span><input type="range" data-s="gelap"><output></output></label>
+  </div></section>
+  <section aria-labelledby="j-kerja"><h2 id="j-kerja">Saat bekerja</h2><div class="kartu-s">
+    <button type="button" role="switch" class="baris saklar" id="ikon-hidup"><span class="teks">Ikon dekat jam ikut berdenyut<small>Menjadi cover lagu dengan cincin yang menyala tiap ketukan</small></span><span aria-hidden="true"><i></i></span></button>
+    <button type="button" role="switch" class="baris saklar" id="sembunyi"><span class="teks">Sembunyikan saat ada layar penuh<small>Cahaya tepi dan pulau menghilang selama ada game atau video layar penuh</small></span><span aria-hidden="true"><i></i></span></button>
+    <button type="button" role="switch" class="baris saklar" id="otomatis"><span class="teks">Jalan otomatis saat Windows menyala<small>Langsung menjadi desktop, tidak menutupi apa pun</small></span><span aria-hidden="true"><i></i></span></button>
+  </div></section>
+  <section aria-labelledby="j-pintasan"><h2 id="j-pintasan">Pintasan keyboard</h2><div class="kartu-s">
+    <div class="baris"><span class="teks">Bawa ke depan atau taruh di desktop<small id="ket-pintasan"></small></span><button type="button" class="tombol" id="pintasan"></button></div>
+    <dl class="daftar-tombol"><dt>Spasi</dt><dd>Putar atau jeda</dd><dt>← →</dt><dd>Mundur atau maju 5 detik</dd><dt>1 2 3</dt><dd>Mode Cover, Lirik, Kerja</dd><dt>S</dt><dd>Panel Suasana</dd><dt>D</dt><dd>Daftar lagu</dd><dt>/</dt><dd>Cari lagu di Spotify</dd><dt>Esc</dt><dd>Taruh di desktop</dd></dl>
+  </div></section>
+  <section aria-labelledby="j-monitor"><h2 id="j-monitor">Monitor</h2><div class="kartu-s">
+    <label class="baris"><span class="teks">Layar utama</span><select data-l="utama"></select></label>
+    <label class="baris"><span class="teks">Cahaya tepi</span><select data-l="cahaya"></select></label>
+    <label class="baris"><span class="teks">Pulau yang melayang</span><select data-l="bar"></select></label>
+    <p class="ket" id="ket-monitor"></p>
+  </div></section>
+  <section aria-labelledby="j-lirik"><h2 id="j-lirik">Bank lirik</h2><div class="kartu-s">
+    <label class="baris"><span class="teks">Kontak untuk LRCLIB<small>Boleh kosong. Email atau alamat web, dikirim bersama nama aplikasi supaya pengelola bank lirik bisa menghubungi kalau ada masalah</small></span><input type="text" id="kontak" maxlength="120" spellcheck="false" placeholder="Kosong"></label>
+  </div></section>
+  <footer><span id="versi"></span><button type="button" class="tombol" id="folder">Buka folder data</button></footer>
+</main>
+</body></html>

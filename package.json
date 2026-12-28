@@ -1,0 +1,105 @@
+{
+  "name": "denyut",
+  "productName": "Denyut",
+  "version": "1.3.0",
+  "description": "Pemutar di atas desktop untuk Spotify: sampul kaca, lirik sinkron, Kota Malam dan cahaya tepi yang mengikuti beat.",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "uji": "node --test \"uji/unit/*.test.js\"",
+    "uji:aplikasi": "node --test --test-concurrency=2 \"uji/aplikasi/*.test.mjs\"",
+    "pembaca": "node skrip/bangun-pembaca.mjs",
+    "ikon": "electron skrip/buat-ikon.cjs",
+    "pemasang": "npm run pembaca && electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "6.0.1",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.66.1"
+  },
+  "author": "Denyut",
+  "license": "MIT",
+  "build": {
+    "appId": "id.denyut.app",
+    "productName": "Denyut",
+    "copyright": "Copyright (c) 2026 Denyut contributors",
+    "directories": {
+      "output": "hasil"
+    },
+    "asar": true,
+    "npmRebuild": false,
+    "electronLanguages": [
+      "id",
+      "en-US"
+    ],
+    "files": [
+      "src/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "pembaca-lagu/terbit/pembaca-lagu.exe",
+        "to": "pembaca-lagu/pembaca-lagu.exe"
+      },
+      {
+        "from": "LICENSE",
+        "to": "licenses/Denyut.txt"
+      },
+      {
+        "from": "licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "src/ui/aset/font/LISENSI-ARCHIVO.txt",
+        "to": "licenses/Archivo.txt"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/ui/aset/ikon.ico",
+      "artifactName": "Pasang-Denyut-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Denyut",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "id_ID"
+      ],
+      "language": "1057",
+      "uninstallDisplayName": "Denyut"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nobpunk/denyut.git"
+  }
+}

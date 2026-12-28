@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Denyut</title>
+<link rel="stylesheet" href="huruf.css">
+<link rel="stylesheet" href="dasar.css">
+<link rel="stylesheet" href="pulau.css">
+<link rel="stylesheet" href="utama.css">
+<script type="module" src="utama.js"></script>
+</head>
+<body>
+<div id="layar" class="m-cover tanpa-lagu dijeda sepi">
+  <canvas id="wallpaper" aria-hidden="true"></canvas>
+  <img id="kota" src="aset/suasana/kota.png" alt="">
+  <video id="video" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div id="gelap" aria-hidden="true"></div>
+  <canvas id="kanvas" aria-hidden="true"></canvas>
+  <canvas id="kaca" aria-hidden="true"></canvas>
+  <div id="isi">
+    <header><p id="tgl"></p><time id="jam"></time></header>
+
+    <main>
+      <section id="cover" class="tengah" aria-label="Cover">
+        <div id="rak"></div>
+
+      </section>
+      <section id="lirik" class="tengah" aria-label="Lirik">
+        <p id="lalu" dir="auto"></p>
+        <p id="kini" dir="auto"></p>
+        <p id="nanti" dir="auto"></p>
+        <div id="gulir"><div></div></div>
+      </section>
+    </main>
+
+    <div class="rel kiri"><nav id="riwayat" class="panel" aria-label="Daftar lagu"><div class="dalam">
+      <div class="kepala"><span id="mozaik" aria-hidden="true"></span><div class="tab" role="tablist"><button type="button" role="tab" data-tab="baru" aria-selected="true">Baru diputar</button><button type="button" role="tab" data-tab="tautan" aria-selected="false">Playlist</button></div><button type="button" class="ic lipat" data-lipat="daftar" aria-label="Sembunyikan daftar lagu" title="Sembunyikan (D)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div id="daftar"></div><div id="tautan" hidden></div>
+    </div></nav></div>
+
+    <div class="rel kanan"><aside id="suasana" class="panel" aria-label="Suasana"><div class="dalam">
+      <div class="kepala"><h2>Suasana</h2><span id="bpm"></span><button type="button" class="ic lipat" data-lipat="suasana" aria-label="Sembunyikan Suasana" title="Sembunyikan (S)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <p id="nama-suasana"></p>
+      <canvas id="grafik" aria-hidden="true"></canvas>
+      <p id="suara" hidden></p>
+      <div class="pilihan" id="pilihan"></div>
+      <p id="ket-video" hidden><span></span><button type="button" data-video="pilih">Ganti</button><button type="button" data-video="lepas">Lepas</button></p>
+      <button type="button" role="switch" class="saklar" id="kunci">Kunci suasana<span aria-hidden="true"><i></i></span></button>
+      <div class="geser-lirik"><span>Waktu lirik</span><span><button type="button" class="ic" data-geser="-0.1" aria-label="Lirik lebih lambat 0,1 detik">−</button><span id="geser" aria-live="polite"></span><button type="button" class="ic" data-geser="0.1" aria-label="Lirik lebih cepat 0,1 detik">+</button></span></div>
+      <label class="terang-tepi">Cahaya tepi<input id="cahaya" type="range" min="0" max="100"></label>
+    </div></aside></div>
+
+    <div class="bawah">
+      <div id="alat">
+        <div id="titik" aria-label="Telusuri sampul"></div>
+        <div role="search" class="cari" id="cari">
+          <button type="button" class="ic d-tombol" id="tombol-cari" aria-label="Cari lagu di Spotify" title="Cari lagu di Spotify (/)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button>
+          <input id="kolom-cari" type="text" aria-label="Cari lagu di Spotify" autocomplete="off" spellcheck="false" maxlength="200" placeholder="Cari di Spotify">
+          <span id="status-cari" aria-live="polite"></span>
+        </div>
+        <button type="button" class="ic d-tombol" id="tombol-suasana" aria-label="Suasana (S)" title="Suasana (S)" aria-controls="suasana"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button>
+        <button type="button" class="ic d-tombol" id="tombol-depan" aria-label="Taruh di desktop" title="Taruh di desktop (Esc)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="i-turun" d="M5.500 4.500h13a2 2 0 0 1 2 2v7.500a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2ZM12 16v3.500M8 19.500h8"/><path class="i-naik" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+      </div>
+      <div id="dok" role="toolbar" aria-label="Pemutar">
+        <button type="button" id="sumber" class="ic d-tombol" aria-label="Buka Spotify" title="Buka Spotify"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle fill="#1ed760" cx="12" cy="12" r="11"/><path d="M6 9q6-2 12 1M7 12q5-1.6 10 .8M8 15q4-1.2 8 .7" fill="none" stroke="#08120e" stroke-linecap="round" stroke-width="1.65"/></svg></button>
+        <button type="button" class="ic d-tombol" data-aksi="acak" title="Acak" aria-label="Acak"></button><button type="button" class="ic d-tombol" data-aksi="sebelum" title="Lagu sebelumnya" aria-label="Lagu sebelumnya"></button><button type="button" class="ic d-tombol" data-aksi="putarJeda" title="Putar" aria-label="Putar"></button><button type="button" class="ic d-tombol" data-aksi="berikut" title="Lagu berikutnya" aria-label="Lagu berikutnya"></button><button type="button" class="ic d-tombol" data-aksi="ulang" title="Ulangi" aria-label="Ulangi"></button>
+        <div id="rekaman">
+          <button type="button" id="info-dok" data-mode="cover" aria-label="Tampilkan sampul (1)">
+            <span id="mini"></span><span class="nama"><b id="judul-cover"></b><small id="artis-cover"></small></span>
+          </button>
+          <input id="posisi-dok" type="range" aria-label="Posisi pemutaran" min="0" max="1" step=".1" value="0">
+          <output id="waktu-dok" for="posisi-dok"></output>
+        </div>
+        <div role="group" aria-label="Tampilan" id="mode">
+          <button type="button" class="ic d-tombol" id="tombol-lirik" aria-label="Lirik (2)" title="Lirik (2)" data-mode="lirik"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h12q3 0 3 3v7q0 3-3 3h-5l-4 3v-3H6q-3 0-3-3V8q0-3 3-3Z"/><path d="M8 10h2l-1.4 3M14 10h2l-1.4 3"/></svg></button>
+          <button type="button" class="ic d-tombol" id="tombol-daftar" aria-controls="riwayat" aria-label="Daftar lagu" title="Daftar lagu (D)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.500 6H20M9.500 12H20M9.500 18H20"/><path stroke-width="2.800" d="M4.700 6h.01M4.700 12h.01M4.700 18h.01"/></svg></button>
+          <button type="button" class="ic d-tombol" id="tombol-pengaturan" aria-label="Pengaturan" title="Pengaturan"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg></button>
+          <button type="button" class="ic d-tombol" id="tombol-kerja" aria-label="Mode kerja (3)" title="Mode kerja (3)" data-mode="kerja"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M21.4 14.1A9.7 9.7 0 0 1 9.9 2.6a9.6 9.6 0 1 0 11.5 11.5Z"/></svg></button>
+        </div>
+        <div id="bunyi">
+          <button type="button" class="ic d-tombol" id="tombol-volume" aria-expanded="false" aria-label="Volume Spotify" title="Volume Spotify"></button>
+          <label id="kontrol-volume" hidden><input type="range" id="volume-dok" aria-label="Volume lagu" min="0" max="100"><output id="nilai-volume" for="volume-dok"></output></label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section id="tutup" aria-label="Spotify belum memutar lagu"><p id="riwayat-diam">Terakhir diputar</p><button type="button" class="ic" id="buka-spotify">Buka Spotify</button><p id="ket-tutup"></p></section>
+  <div id="pulau"><canvas id="kaca-pulau" aria-hidden="true"></canvas></div>
+</div>
+</body>
+</html>

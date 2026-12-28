@@ -1,0 +1,33 @@
+/* Gaya bersama: warna, huruf, tombol, dan penggeser. Kacanya sendiri digambar kaca-cair.js. */
+:root {
+  --aksen: #f1dcc0; --dua: #c98f5f; --teks: #fafbff; --redup: #d0d4da; --latar: #040609;
+  --huruf: "Segoe UI Variable Text", "Segoe UI", Archivo, "Yu Gothic UI", "Yu Gothic", "Meiryo", "Malgun Gothic", "Segoe UI", "Microsoft YaHei UI", "Leelawadee UI", "Nirmala UI", system-ui, sans-serif;
+  /* Lengkung pegas untuk transisi CSS: cepat di awal, lewat sedikit, lalu kembali. */
+  --pegas: linear(0, 0.071, 0.228, 0.412, 0.587, 0.734, 0.848, 0.928, 0.981, 1.012, 1.027, 1.031, 1.03, 1.025, 1.02, 1.014, 1.009, 1.005, 1.003, 1.001, 1, 0.999, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { color: var(--teks); font-family: var(--huruf); user-select: none; cursor: default; -webkit-font-smoothing: antialiased; }
+p, h1, h2 { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; padding: 0; border: 0; background: transparent; }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--teks); outline-offset: 2px; }
+input { font: inherit; color: inherit; }
+img, svg { display: block; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.ic:hover:not(:disabled) { background: rgba(243, 233, 220, .13); }
+
+/* Penggeser: garis tipis yang terisi sampai pegangannya. --isi diisi lewat geser.js. */
+input[type="range"]:not(.seek) { -webkit-appearance: none; appearance: none; min-width: 0; height: 28px; margin: 0; background: transparent; cursor: pointer; }
+input[type="range"]:not(.seek)::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--teks) var(--isi, 50%), rgba(243, 233, 220, .22) 0); }
+input[type="range"]:not(.seek)::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 7px; background: var(--teks); box-shadow: 0 1px 4px rgba(0, 0, 0, .4); transition: transform 300ms var(--pegas); }
+input[type="range"]:not(.seek):hover::-webkit-slider-thumb { transform: scale(1.22); }
+
+.saklar span { flex: none; width: 44px; height: 26px; padding: 3px; border-radius: 13px; background: rgba(243, 233, 220, .18); transition: background 220ms ease; }
+.saklar i { display: block; width: 20px; height: 20px; border-radius: 10px; background: var(--teks); box-shadow: 0 1px 4px rgba(0, 0, 0, .35); transition: transform 420ms var(--pegas); }
+.saklar[aria-checked="true"] span { background: var(--aksen); }
+.saklar[aria-checked="true"] i { transform: translateX(18px); background: #17120e; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
