@@ -1,4 +1,5 @@
 // Menjalankan aplikasi sungguhan untuk uji dan memberi akses ke tiap jendelanya.
+import executablePath from 'electron';
 import { _electron } from 'playwright-core';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -16,7 +17,7 @@ export async function jalankan({ data = fs.mkdtempSync(path.join(os.tmpdir(), 'd
   if (lrclib) env.DENYUT_LRCLIB = lrclib;
   if (catat) env.DENYUT_LOG = '1';
   if (diam) { env.DENYUT_DIAM = '1'; env.DENYUT_LAYAR = layar || '1920x1080'; argumen = ['--disable-features=CalculateNativeWinOcclusion', ...argumen]; }
-  const app = await _electron.launch({ executablePath: path.join(AKAR, 'node_modules', 'electron', 'dist', 'electron.exe'), args: [...argumen, AKAR], env, timeout: 20000 });
+  const app = await _electron.launch({ executablePath, args: [...argumen, AKAR], env, timeout: 20000 });
   if (catat) app.process().stdout.on('data', (d) => process.stdout.write('  | ' + d));
   const galat = [];
   const pasang = (p) => { p.on('pageerror', (e) => galat.push(`${p.url().split('/').pop()}: ${e.message}`)); p.on('console', (m) => { if (m.type() === 'error') galat.push(`${p.url().split('/').pop()}: ${m.text()}`); }); };

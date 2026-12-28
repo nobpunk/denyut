@@ -7,12 +7,12 @@
   "type": "module",
   "main": "src/main/main.js",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "start": "electron .",
     "uji": "node --test \"uji/unit/*.test.js\"",
-    "uji:aplikasi": "node --test --test-concurrency=2 \"uji/aplikasi/*.test.mjs\"",
+    "uji:aplikasi": "install-electron && node --test --test-concurrency=2 \"uji/aplikasi/*.test.mjs\"",
     "pembaca": "node skrip/bangun-pembaca.mjs",
     "ikon": "electron skrip/buat-ikon.cjs",
     "pemasang": "npm run pembaca && electron-builder --win nsis --publish never"
